@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Local Help</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef4ff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            background: #1769aa;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .box {
+            background: white;
+            max-width: 500px;
+            margin: 25px auto;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        input, textarea, button {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 8px 0;
+        }
+
+        button {
+            background: #1769aa;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>LOCAL HELP</h1>
+    <p>Helping People Together</p>
+</header>
+
+<div class="box">
+    <h2>Request Help</h2>
+
+    <input id="name" placeholder="Enter Your Name">
+    <input id="area" placeholder="Enter Your Area">
+    <textarea id="problem" placeholder="Describe Your Problem"></textarea>
+
+    <button onclick="submitHelp()">Submit Request</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+function submitHelp() {
+    let name = document.getElementById("name").value;
+    let area = document.getElementById("area").value;
+    let problem = document.getElementById("problem").value;
+
+    if (name === "" || area === "" || problem === "") {
+        document.getElementById("result").innerText =
+            "Please fill all details";
+        return;
+    }
+
+    document.getElementById("result").innerText =
+        "Thank you! Your request is ready.";
+}
+</script>
+
+</body>
+</html>
